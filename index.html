@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>To My Favorite Person · A Love Letter</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom cursor (desktop) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Floating petals & particles (JS enhanced) -->
+  <div class="petals-container" id="petalsContainer"></div>
+
+  <!-- Music player (floating) -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="musicBtn" aria-label="Play background music">
+      <i class="fas fa-music"></i>
+    </button>
+    <span class="music-tooltip">Play music</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <!-- CHANGED: Video background instead of image -->
+    <video class="hero-bg" autoplay muted loop playsinline>
+      <source src="video_2026-12-04_21-59-00.mp4" type="video/mp4">
+    </video>
+    
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle">A little something for you</p>
+      <h1 class="hero-title">To My Favorite Person</h1>
+      <h2 class="hero-name">Jantra Nash</h2>
+      <p class="hero-sub">You make everything feel like poetry.</p>
+      <button class="btn-glow" id="openHeartBtn">Open My Heart <i class="fas fa-heart"></i></button>
+    </div>
+    <div class="hero-scroll">
+      <span>scroll to explore</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- Photo Gallery (Masonry + Polaroid) -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="section-title reveal">Moments I Keep</h2>
+      <p class="section-sub reveal">Every picture tells our story</p>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Images injected by JS from config (fallbacks included) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Appreciation Section -->
+  <section class="section appreciation-section" id="appreciation">
+    <div class="container appreciation-grid">
+      <div class="appreciation-image reveal">
+        <img src="photo 7.jpg" 
+             alt="A couple holding hands" 
+             loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+        <div class="image-frame-deco"></div>
+      </div>
+      <div class="appreciation-text reveal">
+        <h2 class="section-title left">My Heart in Words</h2>
+        <div class="letter-content">
+          <p>My Baby,</p>
+          <p>I'm not great at this stuff, so bear with me.</p>
+          <p>I like being around you. I like how you laugh at your own jokes before you even finish them. I like that you check on me. I like that you make ordinary days feel less ordinary just by being there.</p>
+          <p>You're kind, you're funny, and you're way stronger than you give yourself credit for.</p>
+          <p>I don't say it enough, but I appreciate you. A lot. And I'm glad I get to know you.</p>
+          <p class="signature">— Always yours</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reasons Why I Love You (Interactive Cards) -->
+  <section class="section reasons-section" id="reasons">
+    <div class="container">
+      <h2 class="section-title reveal">Reasons Why I Love You</h2>
+      <p class="section-sub reveal">Click each card to reveal a secret</p>
+      <div class="reasons-grid" id="reasonsGrid">
+        <!-- Cards injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Memories Timeline -->
+  <section class="section memories-section" id="memories">
+    <div class="container">
+      <h2 class="section-title reveal">Our Story</h2>
+      <p class="section-sub reveal">A timeline of us</p>
+      <div class="timeline" id="timeline">
+        <!-- Timeline items injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Love Letter (Envelope) -->
+  <section class="section letter-section" id="letter">
+    <div class="container">
+      <h2 class="section-title reveal">A Letter for You</h2>
+      <p class="section-sub reveal">Click the envelope to open</p>
+      <div class="envelope-wrapper reveal" id="envelopeWrapper">
+        <div class="envelope" id="envelope">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-text" id="letterText">
+              <!-- typed text will appear here -->
+            </div>
+            <div class="handwritten-signature">— Forever yours</div>
+          </div>
+          <div class="heart-seal"><i class="fas fa-heart"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Surprise -->
+  <section class="final-surprise" id="finalSurprise">
+    <div class="final-bg" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+    <div class="final-overlay"></div>
+    <div class="final-content">
+      <h2 class="final-quote reveal">If I had to choose again,<br>I would still choose you.<br>Every single time.</h2>
+      <button class="btn-glow reveal" id="finalSurpriseBtn">One more thing...</button>
+      <p class="final-message" id="finalMessage"></p>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged photo">
+    <!-- Video element for the lightbox -->
+    <video class="lightbox-video" id="lightboxVideo" controls playsinline style="display:none;"></video>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- Audio element (hidden) -->
+  <audio id="bgMusic" loop>
+    <source src="YTSave.to_YouTube_Media_i8p7bvOH6r0_Hangin_001_1080p.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
